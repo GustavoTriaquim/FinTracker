@@ -1,16 +1,23 @@
-:root {
-  color-scheme: dark;
-  font-family: system-ui, sans-serif;
-  background: #0b1020;
-  color: #e6e9f2;
+@import "tailwindcss";
+
+@theme {
+  --color-fundo: #0b1020;
+  --color-superficie: #141b2e;
+  --color-borda: #26304a;
+  --color-destaque: #4f8cff;
+  --color-texto: #e6e9f2;
+  --color-suave: #8b95ad;
+  --color-positivo: #4caf7d;
+  --color-alerta: #e5a23d;
+  --color-erro: #e5605c;
 }
 
-main {
-  max-width: 40rem;
-  margin: 4rem auto;
-  padding: 0 1rem;
-}
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
 
-h1 {
-  color: #4f8cff;
+  body {
+    @apply bg-fundo text-texto antialiased;
+  }
 }
