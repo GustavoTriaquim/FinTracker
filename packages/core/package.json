@@ -1,0 +1,8 @@
+{
+  "name": "@fintrack/core",
+  "private": true,
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p ."
+  }
+}
