@@ -11,3 +11,6 @@ backups/
 *.sql.bak
 *.dump
 *.csv
+
+supabase/.temp/
+supabase/.branches/

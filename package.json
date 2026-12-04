@@ -6,7 +6,9 @@
     "dev": "pnpm --parallel --filter \"./apps/*\" dev",
     "test": "vitest run",
     "typecheck": "pnpm -r typecheck",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
