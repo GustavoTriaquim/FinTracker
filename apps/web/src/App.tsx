@@ -1,15 +1,17 @@
-import { formatBRL } from "@fintrack/core";
+import type { Session } from "@supabase/supabase-js"
+import { useEffect, useState } from "react"
+import { LoginPage } from "./features/LoginPage";
+import { HomePage } from "./features/HomePage";
+import { supabase } from "./lib/supabase";
 
 export function App() {
-  return (
-    <main className="mx-auto max-w-2xl px-4 py-16">
-      <h1 className="text-3xl font-bold text-destaque">FinTrack</h1>
-      <p className="mt-1 text-suave">Estrutura pronta.</p>
+  const [session, setSession] = useState<Session | null | undefined>(undefined);
 
-      <section className="mt-8 ronded-xl border border-borda bg-superficie p-6">
-        <h2 className="text-sm text-suave">Saldo de Exemplo (fictício):</h2>
-        <p className="mt-2 text-4xl font-semibold tabular-nums">{formatBRL(0)}</p>
-      </section>
-    </main>
-  )
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((_event, current) => setSession(current));
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  if (session === undefined) return null;
+  return session ? <HomePage token={session.access_token} /> : <LoginPage />;
 }
